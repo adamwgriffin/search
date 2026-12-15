@@ -1,9 +1,10 @@
-import type { GeocodeBoundaryQueryParams } from "@/zod_schemas/geocodeBoundarySearchSchema";
 import { type NextRequest, NextResponse } from "next/server";
 import {
   getResponseForBoundary,
   getResponseForListingAddress,
-  getResponseForPlaceId
+  getResponseForPlaceId,
+  parseRequestSchema,
+  parsingErrorResponse
 } from "@/lib/listing_search_helpers";
 import {
   geocode,
@@ -13,14 +14,17 @@ import {
 import { geocodeBoundaryQuerySchema } from "@/zod_schemas/geocodeBoundarySearchSchema";
 
 export async function GET(request: NextRequest) {
-  const searchParamsObject: GeocodeBoundaryQueryParams = Object.fromEntries(
-    request.nextUrl.searchParams.entries()
+  const {
+    success,
+    error,
+    data: searchParams
+  } = parseRequestSchema(
+    geocodeBoundaryQuerySchema,
+    request.nextUrl.searchParams
   );
-  const result = geocodeBoundaryQuerySchema.safeParse(searchParamsObject);
-  if (!result.success) {
-    return NextResponse.json(result.error, { status: 400 });
+  if (!success) {
+    return parsingErrorResponse(error);
   }
-  const searchParams = result.data;
 
   const placeIdRes = await getResponseForPlaceId(searchParams);
   if (placeIdRes) {

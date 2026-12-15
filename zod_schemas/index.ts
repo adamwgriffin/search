@@ -1,8 +1,7 @@
 import { z } from "zod";
-import { type ZodObject, type ZodRawShape } from "zod";
 
 export function parseAndStripInvalidProperties<
-  T extends ZodObject<ZodRawShape>
+  T extends z.ZodObject<z.ZodRawShape>
 >(schema: T, obj: object): Partial<z.infer<T>> {
   const result = schema.safeParse(obj);
 

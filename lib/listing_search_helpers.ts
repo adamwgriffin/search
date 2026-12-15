@@ -1,4 +1,5 @@
 import type { Polygon, MultiPolygon } from "geojson";
+import { z } from "zod";
 import type { ListingAddress } from "@/zod_schemas/listingSchema";
 import type { IBoundary } from "@/models/BoundaryModel";
 import type { GeocodeBoundaryQueryParams } from "@/zod_schemas/geocodeBoundarySearchSchema";
@@ -23,6 +24,7 @@ import { getPaginationParams } from ".";
 import listingSearchBoundaryView from "@/views/listingSearchBoundaryView";
 import listingSearchGeocodeNoBoundaryView from "@/views/listingSearchGeocodeNoBoundaryView";
 import { listingAddressSchema } from "@/zod_schemas/listingSchema";
+import { NextResponse } from "next/server";
 
 export const daysOnMarket = (
   listedDate: Date,
@@ -171,4 +173,17 @@ export const getListingDetail = async (slug: string) => {
     openHouses: currentOpenHouses,
     daysOnMarket: daysOnMarket(listing.listedDate, listing.soldDate)
   };
+};
+
+export const parseRequestSchema = <T extends z.ZodObject>(
+  schema: T,
+  searchParams: URLSearchParams,
+  routeParams?: Record<string, string>
+) => {
+  const query = Object.fromEntries(searchParams.entries());
+  return schema.safeParse(routeParams ? { query, params: routeParams } : query);
+};
+
+export const parsingErrorResponse = (error: z.ZodError) => {
+  return NextResponse.json(z.treeifyError(error), { status: 400 });
 };

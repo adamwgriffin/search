@@ -2,7 +2,11 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import db from "@/lib/db";
 import { getPaginationParams } from "@/lib";
-import { getBoundaryGeometryWithBounds } from "@/lib/listing_search_helpers";
+import {
+  getBoundaryGeometryWithBounds,
+  parseRequestSchema,
+  parsingErrorResponse
+} from "@/lib/listing_search_helpers";
 import listingSearchBoundaryView from "@/views/listingSearchBoundaryView";
 import {
   type BoundarySearchParams,
@@ -17,23 +21,18 @@ export async function GET(
   request: NextRequest,
   { params }: BoundaryRequstParams
 ) {
-  const searchParamsObject = Object.fromEntries(
-    request.nextUrl.searchParams.entries()
+  const { success, error, data } = parseRequestSchema(
+    boundarySearchRequestSchema,
+    request.nextUrl.searchParams,
+    await params
   );
-  const result = boundarySearchRequestSchema.safeParse({
-    query: searchParamsObject,
-    params: await params
-  });
-  if (!result.success) {
-    console.error(result.error);
-    return NextResponse.json("Type error encounted when parsing request", {
-      status: 400
-    });
+  if (!success) {
+    return parsingErrorResponse(error);
   }
   const {
     query,
     params: { id }
-  } = result.data;
+  } = data;
 
   const boundary = await db.Boundary.findById(id);
   if (!boundary) {
