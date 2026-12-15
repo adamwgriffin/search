@@ -2,19 +2,23 @@ import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import db from "@/lib/db";
 import { boundsSearchQuerySchema } from "@/zod_schemas/boundsSearchRequestSchema";
-import { boundsParamsToGeoJSONPolygon } from "@/lib/listing_search_helpers";
+import {
+  boundsParamsToGeoJSONPolygon,
+  parseRequestSchema,
+  parsingErrorResponse
+} from "@/lib/listing_search_helpers";
 import { getPaginationParams } from "@/lib";
 import listingSearchView from "@/views/listingSearchView";
 
 export async function GET(request: NextRequest) {
-  const searchParamsObject = Object.fromEntries(
-    request.nextUrl.searchParams.entries()
-  );
-  const result = boundsSearchQuerySchema.safeParse(searchParamsObject);
-  if (!result.success) {
-    return NextResponse.json(result.error, { status: 400 });
+  const {
+    success,
+    error,
+    data: searchParams
+  } = parseRequestSchema(boundsSearchQuerySchema, request.nextUrl.searchParams);
+  if (!success) {
+    return parsingErrorResponse(error);
   }
-  const searchParams = result.data;
   const { bounds_north, bounds_east, bounds_south, bounds_west } = searchParams;
   const geoJSONPolygon = boundsParamsToGeoJSONPolygon({
     bounds_north,
