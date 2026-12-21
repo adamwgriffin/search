@@ -2,6 +2,9 @@
 const nextConfig = {
   devIndicators: false,
   reactStrictMode: false,
+  experimental: {
+    agentUpgrade: "security"
+  },
   images: {
     remotePatterns: [
       {
