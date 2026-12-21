@@ -30,11 +30,7 @@ const MenuDropdown: React.FC<MenuDropdownProps> = ({
   alignBottom = false,
   fitWidth = false
 }) => {
-  const classNames = clsx(
-    styles.menu,
-    open ? styles.open : styles.closed,
-    className
-  );
+  const classNames = clsx(styles.menu, className);
 
   const computedStyles: React.CSSProperties = {
     left: fitWidth ? "0" : undefined,
@@ -43,7 +39,7 @@ const MenuDropdown: React.FC<MenuDropdownProps> = ({
   };
 
   return (
-    <div id={id} className={classNames} style={computedStyles}>
+    <div id={id} className={classNames} style={computedStyles} hidden={!open}>
       {children}
     </div>
   );
