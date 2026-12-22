@@ -1,5 +1,5 @@
 import { useId } from "react";
-import styles from "./RadioButton.module.css";
+import styles from "./RadioButton.module.scss";
 import { InputHTMLAttributes } from "react";
 
 export type RadioButtonProps = Pick<

@@ -1,0 +1,8 @@
+// small-and-up is for larger handheld devices. We don't have extra small for
+// normal phone sizes because those are considered the default for mobile-first
+// design.
+$small-and-down: "only screen and (max-width: 575px)";
+$small-and-up: "only screen and (min-width: 576px)";
+$medium-and-up: "only screen and (min-width: 768px)";
+$large-and-up: "only screen and (min-width: 992px)";
+$extra-large-and-up: "only screen and (min-width: 1200px)";

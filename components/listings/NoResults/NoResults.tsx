@@ -1,4 +1,4 @@
-import styles from "./NoResults.module.css";
+import styles from "./NoResults.module.scss";
 
 const NoResults: React.FC = () => {
   return (

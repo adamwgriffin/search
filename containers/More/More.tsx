@@ -1,4 +1,4 @@
-import styles from "./More.module.css";
+import styles from "./More.module.scss";
 import SearchTypeSelector from "@/components/form/SearchTypeSelector/SearchTypeSelector";
 import PriceContainer from "@/containers/PriceContainer/PriceContainer";
 import BedsAndBaths from "@/components/form/BedsAndBaths/BedsAndBaths";

@@ -1,0 +1,17 @@
+@use "@/styles/breakpoints" as *;
+
+.accountBody {
+  padding: 1rem;
+}
+
+@media #{$small-and-up} {
+  .accountBody {
+    padding: 2rem 6rem;
+  }
+}
+
+@media #{$medium-and-up} {
+  .accountBody {
+    padding: 2rem 12rem;
+  }
+}

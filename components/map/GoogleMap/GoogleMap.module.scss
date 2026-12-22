@@ -1,0 +1,13 @@
+@use "@/styles/breakpoints" as *;
+
+#googleMap {
+  /* 100% height required for both ListingMap and GoogleMap, otherwise it
+  doesn't display */
+  height: 100%;
+}
+
+@media #{$small-and-up} {
+  #googleMap {
+    border-radius: 0.5rem;
+  }
+}

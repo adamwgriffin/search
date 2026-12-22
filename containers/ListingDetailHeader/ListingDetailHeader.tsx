@@ -1,4 +1,4 @@
-import styles from "./ListingDetailHeader.module.css";
+import styles from "./ListingDetailHeader.module.scss";
 import Logo from "@/components/header/Logo/Logo";
 import SearchLocation from "@/components/form/SearchLocation";
 import UserMenu from "@/containers/UserMenu/UserMenu";

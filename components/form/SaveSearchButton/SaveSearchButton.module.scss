@@ -1,0 +1,14 @@
+.saveSearchButton {
+  color: var(--primary);
+}
+
+.saveSearchButton:disabled:hover {
+  cursor: not-allowed;
+}
+
+.loading {
+  composes: animatePulse from "@/styles/animations.module.css";
+  background: var(--loading-background);
+  border-color: var(--loading-outline);
+  color: var(--loading-foreground);
+}

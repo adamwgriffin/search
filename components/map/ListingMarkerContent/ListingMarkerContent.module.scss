@@ -1,0 +1,115 @@
+@use "@/styles/breakpoints" as *;
+
+.link {
+  color: initial;
+  text-decoration: none;
+}
+
+.link:visited .listingMarker {
+  background-color: var(--listing-marker-background-visited);
+  color: var(--listing-marker-foreground-visited);
+}
+
+.listingMarker {
+  cursor: pointer;
+  background-color: var(--listing-marker-background);
+  color: var(--listing-marker-foreground);
+  border-radius: 0.8rem;
+  min-width: 3rem;
+  min-height: 1.5rem;
+  box-shadow: rgba(0, 0, 0, 0.8) 0px 1px 4px -1px;
+}
+
+.icon {
+  opacity: 1;
+  padding: 0.3rem 0.4rem;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.popup {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.listingMarkerImage {
+  object-fit: cover;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-top-left-radius: 0.8rem;
+  border-top-right-radius: 0.8rem;
+}
+
+// composes isn't allowed inside media queries in Turbopack, and only combines
+// class names anyway, so it applies at every screen size either way.
+.listingMarkerHighlighted {
+  composes: listingMarker;
+}
+
+@media #{$small-and-up} {
+  .listingMarkerHighlighted,
+  .link:visited .listingMarkerHighlighted {
+    background-color: var(--listing-marker-background-highlighted);
+    color: var(--listing-marker-foreground-highlighted);
+  }
+
+  .icon {
+    transition: font-size 0.2s ease-out 0.2s;
+  }
+
+  .listingMarker:hover .icon {
+    opacity: 0;
+    padding: 0;
+    font-size: 0;
+    transition: all 0.2s ease-in;
+  }
+
+  .popup {
+    border-radius: 0.8rem;
+    background-color: var(--background);
+    color: var(--foreground);
+    transition: all 0.3s ease-out 0s;
+  }
+
+  .listingMarker:hover .popup {
+    opacity: 1;
+    width: 15rem;
+    height: 15rem;
+    transition: all 0.3s ease-in;
+  }
+
+  .details {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.9rem;
+  }
+
+  .price {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .bedBathSqft {
+    display: flex;
+    column-gap: 0.4rem;
+  }
+
+  .price,
+  .bedBathSqft {
+    margin-bottom: 0.4rem;
+  }
+
+  .address {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .addressLine1,
+  .addressLine2 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

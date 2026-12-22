@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import FiltersIcon from "@/components/design_system/icons/FiltersIcon/FiltersIcon";
-import styles from "./FiltersButton.module.css";
+import styles from "./FiltersButton.module.scss";
 
 export type FiltersButtonProps =
   React.ButtonHTMLAttributes<HTMLButtonElement> & {

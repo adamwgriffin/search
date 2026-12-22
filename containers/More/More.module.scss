@@ -1,0 +1,17 @@
+@use "@/styles/breakpoints" as *;
+
+.more,
+.mobileFilters {
+  display: grid;
+  gap: 1rem;
+}
+
+.buyFilters > *:nth-child(1) {
+  margin-bottom: 0.5rem;
+}
+
+@media #{$small-and-up} {
+  .mobileFilters {
+    display: none;
+  }
+}

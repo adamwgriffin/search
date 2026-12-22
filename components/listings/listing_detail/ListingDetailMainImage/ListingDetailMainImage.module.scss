@@ -1,0 +1,15 @@
+@use "@/styles/breakpoints" as *;
+
+.listingDetailMainImage {
+  object-fit: cover;
+  cursor: pointer;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.5rem;
+}
+
+@media #{$small-and-up} {
+  .listingDetailMainImage {
+    aspect-ratio: 16 / 9;
+  }
+}

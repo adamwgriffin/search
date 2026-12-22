@@ -1,0 +1,16 @@
+@use "@/styles/breakpoints" as *;
+
+.listingCards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media #{$small-and-up} {
+  .listingCards {
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  }
+}

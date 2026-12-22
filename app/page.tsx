@@ -5,7 +5,7 @@ import SearchResults from "@/containers/SearchResults/SearchResults";
 import ListingMap from "@/containers/ListingMap/ListingMap";
 import ListingMapFallback from "@/components/ListingMapFallback/ListingMapFallback";
 import SearchModals from "@/components/SearchModals";
-import styles from "./page.module.css";
+import styles from "./page.module.scss";
 import ReactQueryClientProvider from "@/providers/ReactQueryClientProvider";
 import SearchResultsFallback from "@/components/SearchResultsFallback";
 import { Suspense } from "react";

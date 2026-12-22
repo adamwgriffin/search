@@ -1,5 +1,5 @@
 import { type MobileViewType } from "@/store/applicationStore";
-import styles from "./SearchResultsBody.module.css";
+import styles from "./SearchResultsBody.module.scss";
 
 export type SearchResultsBodyProps = {
   ref?: React.RefObject<HTMLDivElement | null>;

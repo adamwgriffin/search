@@ -1,6 +1,6 @@
 import MenuOpenIcon from "@/components/design_system/icons/MenuOpenIcon/MenuOpenIcon";
 import OutlinedButton from "@/components/design_system/OutlinedButton/OutlinedButton";
-import styles from "./ToggleOpenButton.module.css";
+import styles from "./ToggleOpenButton.module.scss";
 
 export type ToggleOpenButtonProps =
   React.ButtonHTMLAttributes<HTMLButtonElement> & {

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import MenuButton from "@/components/design_system/MenuButton/MenuButton";
 import PriceContainer from "@/containers/PriceContainer/PriceContainer";
-import styles from "./PriceMenuButton.module.css";
+import styles from "./PriceMenuButton.module.scss";
 
 const PriceMenuButton: React.FC = () => {
   const [open, setOpen] = useState(false);

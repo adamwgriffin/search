@@ -1,5 +1,5 @@
 import type { NextPage } from "next";
-import styles from "./HomePageHeader.module.css";
+import styles from "./HomePageHeader.module.scss";
 import Logo from "@/components/header/Logo/Logo";
 import UserMenu from "@/containers/UserMenu/UserMenu";
 
