@@ -1,0 +1,41 @@
+@use "@/styles/breakpoints" as *;
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 1rem 0.2rem 0 1rem;
+}
+
+.controls {
+  display: flex;
+}
+
+.filters {
+  grid-column: 1 / span 2;
+  padding: 1rem 0;
+}
+
+@media #{$small-and-up} {
+  .header {
+    grid-template-columns: auto 1fr auto;
+    column-gap: 1rem;
+  }
+}
+
+@media #{$large-and-up} {
+  .header {
+    grid-template-columns: min-content 30% 1fr min-content;
+    padding: 1rem 0.2rem 1rem 1rem;
+  }
+
+  /* moves Login from 3 position to the last column */
+  .controls {
+    order: 4;
+  }
+
+  .filters {
+    grid-column: auto;
+    padding: 0;
+  }
+}

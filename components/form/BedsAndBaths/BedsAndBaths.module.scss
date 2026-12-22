@@ -1,0 +1,21 @@
+@use "@/styles/breakpoints" as *;
+
+.legend {
+  font-size: inherit;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+
+.bedsAndBaths {
+  display: grid;
+  gap: 1rem;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media #{$small-and-up} {
+  .legend {
+    display: none;
+  }
+}

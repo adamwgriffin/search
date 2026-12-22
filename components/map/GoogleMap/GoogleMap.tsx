@@ -1,6 +1,6 @@
 import { type ReactNode, useRef, useEffect, useCallback } from "react";
 import { useGoogleMaps } from "@/providers/GoogleMapsProvider";
-import styles from "./GoogleMap.module.css";
+import styles from "./GoogleMap.module.scss";
 import {
   useGoogleMapsEventListener,
   useDomEventListener

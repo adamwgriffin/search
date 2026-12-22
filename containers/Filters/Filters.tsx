@@ -6,7 +6,7 @@ import BedsAndBathsMenuButton from "@/components/form/BedsAndBathsMenuButton/Bed
 import MobileViewSwitcher from "@/components/form/MobileViewSwitcher/MobileViewSwitcher";
 import MoreMenuButton from "@/components/form/MoreMenuButton/MoreMenuButton";
 import PriceMenuButton from "@/components/form/PriceMenuButton/PriceMenuButton";
-import styles from "./Filters.module.css";
+import styles from "./Filters.module.scss";
 
 const Filters: React.FC = () => {
   return (

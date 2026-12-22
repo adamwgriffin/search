@@ -1,0 +1,14 @@
+@use "@/styles/breakpoints" as *;
+
+.listingMapBody {
+  position: relative;
+  /* 100% height required for both ListingMap and GoogleMap, otherwise it
+  doesn't display on mobile */
+  height: 100%;
+}
+
+@media #{$small-and-up} {
+  .listingMapBody {
+    margin: 0 1rem 0 1rem;
+  }
+}

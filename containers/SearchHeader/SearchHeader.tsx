@@ -1,4 +1,4 @@
-import styles from "./SearchHeader.module.css";
+import styles from "./SearchHeader.module.scss";
 import Logo from "@/components/header/Logo/Logo";
 import Filters from "@/containers/Filters/Filters";
 import UserMenu from "@/containers/UserMenu/UserMenu";

@@ -1,0 +1,31 @@
+@use "@/styles/breakpoints" as *;
+
+.listingDetail {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 2rem 1rem;
+}
+
+.soldStatus {
+  color: var(--sold-listing);
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.neighborhood {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 0.3rem;
+}
+
+@media #{$small-and-up} {
+  .listingDetail {
+    padding: 1rem 0 2rem 0;
+  }
+}

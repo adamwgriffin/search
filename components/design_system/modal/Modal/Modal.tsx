@@ -1,6 +1,6 @@
 import type { NextPage } from "next";
 import type { ReactNode } from "react";
-import styles from "./Modal.module.css";
+import styles from "./Modal.module.scss";
 import ReactModal from "react-modal";
 
 export interface ModalProps {

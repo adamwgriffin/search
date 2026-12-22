@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import OutlinedButton from "@/components/design_system/OutlinedButton/OutlinedButton";
-import styles from "./SaveSearchButton.module.css";
+import styles from "./SaveSearchButton.module.scss";
 
 export type SaveSearchButtonProps =
   React.ButtonHTMLAttributes<HTMLButtonElement> & {

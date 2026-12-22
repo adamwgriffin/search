@@ -1,0 +1,22 @@
+@use "@/styles/breakpoints" as *;
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0.2rem 0 1rem;
+}
+
+@media #{$small-and-up} {
+  .header {
+    grid-template-columns: auto 50% auto;
+  }
+}
+
+@media #{$large-and-up} {
+  .header {
+    grid-template-columns: auto 40% auto;
+    padding: 1rem 0.2rem 1rem 1rem;
+  }
+}

@@ -11,7 +11,7 @@ import ListingBadges from "@/components/listings/ListingBadges/ListingBadges";
 import ListingImageContainer from "@/components/listings/ListingImageContainer/ListingImageContainer";
 import ListingImageContainerElements from "@/components/listings/ListingImageContainerElements/ListingImageContainerElements";
 import ListingInfo from "@/components/listings/ListingInfo/ListingInfo";
-import styles from "./ListingMarkerContent.module.css";
+import styles from "./ListingMarkerContent.module.scss";
 
 export type ListingMarkerContentProps = {
   listing: Listing;

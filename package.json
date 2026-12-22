@@ -2,8 +2,8 @@
   "name": "search",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
+    "dev": "next dev",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -63,6 +63,7 @@
     "jest": "^30.4.2",
     "jest-environment-jsdom": "^30.4.1",
     "prettier": "^3.9.4",
+    "sass": "^2.3.0",
     "typescript": "^6.0.3",
     "yargs": "18.0.0"
   }

@@ -8,7 +8,7 @@ import Footer from "@/components/design_system/Footer/Footer";
 import MenuContainter from "@/components/design_system/MenuContainter/MenuContainter";
 import TextButton from "@/components/design_system/TextButton/TextButton";
 import ToggleOpenButton from "@/components/design_system/ToggleOpenButton/ToggleOpenButton";
-import styles from "./MoreMenuButton.module.css";
+import styles from "./MoreMenuButton.module.scss";
 
 const MoreMenuButton: React.FC = () => {
   const [open, setOpen] = useState(false);

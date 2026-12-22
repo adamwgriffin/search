@@ -1,5 +1,5 @@
 import ListingMapBody from "@/components/ListingMapBody/ListingMapBody";
-import styles from "./ListingMapFallback.module.css";
+import styles from "./ListingMapFallback.module.scss";
 
 export default function ListingMapFallback() {
   return (

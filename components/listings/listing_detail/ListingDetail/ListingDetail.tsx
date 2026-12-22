@@ -7,7 +7,7 @@ import ListingDetailAddress from "@/components/listings/listing_detail/ListingDe
 import ListingDetailImage from "@/components/listings/listing_detail/ListingDetailImage";
 import OpenHouseList from "@/components/listings/listing_detail/OpenHouseList/OpenHouseList";
 import PropertyDetails from "@/components/listings/listing_detail/PropertyDetails/PropertyDetails";
-import styles from "./ListingDetail.module.css";
+import styles from "./ListingDetail.module.scss";
 
 export type ListingDetailProps = {
   listing: ListingDetail;

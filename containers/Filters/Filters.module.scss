@@ -1,0 +1,23 @@
+@use "@/styles/breakpoints" as *;
+
+.filters {
+  display: flex;
+  column-gap: 0.6rem;
+  justify-content: space-between;
+  padding: 0 1rem 0 0;
+}
+
+.filters > *:nth-child(-n + 3) {
+  display: none;
+}
+
+@media #{$small-and-up} {
+  .filters {
+    justify-content: start;
+    padding: 0;
+  }
+
+  .filters > *:nth-child(-n + 3) {
+    display: block;
+  }
+}

@@ -1,4 +1,4 @@
-import styles from "./ListingCardList.module.css";
+import styles from "./ListingCardList.module.scss";
 
 export type ListingCardListProps = { children: React.ReactNode };
 

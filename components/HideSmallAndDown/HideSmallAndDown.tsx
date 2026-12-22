@@ -1,4 +1,4 @@
-import styles from "./HideSmallAndDown.module.css";
+import styles from "./HideSmallAndDown.module.scss";
 
 const HideSmallAndDown: React.FC<{ children: React.ReactNode }> = ({
   children

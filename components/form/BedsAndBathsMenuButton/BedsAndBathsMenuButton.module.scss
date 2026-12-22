@@ -1,0 +1,18 @@
+@use "@/styles/breakpoints" as *;
+
+.menu {
+  right: auto;
+}
+
+@media #{$small-and-up} {
+  .menu {
+    min-width: 440px;
+    padding: 1rem;
+  }
+}
+
+@media #{$large-and-up} {
+  .menu {
+    right: 0;
+  }
+}
